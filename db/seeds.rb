@@ -7,3 +7,21 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+puts "Cleaning database..."
+Review.destroy_all
+Restaurant.destroy_all
+
+puts "Creating restaurants..."
+restaurants = [
+  { name: "Epicure", address: "75008 Paris", phone_number: "01 23 45 67 89", category: "french" },
+  { name: "Sushi Zen", address: "Tokyo", phone_number: "+81 3 1234 5678", category: "japanese" },
+  { name: "Pasta Mia", address: "Rome", phone_number: "+39 06 1234 5678", category: "italian" },
+  { name: "Wok House", address: "Beijing", phone_number: "+86 10 1234 5678", category: "chinese" },
+  { name: "Brussels Bites", address: "Brussels", phone_number: "+32 2 123 45 67", category: "belgian" }
+]
+
+restaurants.each do |attrs|
+  Restaurant.create!(attrs)
+end
+
+puts "Done!"
